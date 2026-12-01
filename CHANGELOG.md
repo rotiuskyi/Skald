@@ -8,6 +8,8 @@ bug fixes bump the patch.
 
 ### Added
 
+- **Example `56_storybook`.** Every widget on its own, with editable props and an
+  action log.
 - **Rotated text in custom drawing.** `draw_text(..., angle = a)` turns text
   about its baseline origin, for chart axis labels and the like (`-math.PI / 2`
   reads bottom-to-top). Off right angles the glyphs rasterize at 2× so turned

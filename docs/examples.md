@@ -17,6 +17,7 @@ meant to exercise — the one-liners below are a jumping-off point.
 | Example | What it teaches |
 |---------|-----------------|
 | `00_gallery` | Every widget on one page with a live theme (Dark ↔ Light) and locale (English ↔ Español) toggle. The fastest way to see the whole widget surface; also the screenshot target for README / docs. |
+| `56_storybook` | One widget at a time with editable props, theme / font / radius / disabled switches and a log of the messages it sends. Typed keys instead of a Msg per value keep a new story to one proc and one table row. |
 | `01_hello`   | The minimum `App` record: empty state, empty view, opens a window. |
 | `07_counter` | End-to-end elm round-trip: button Msgs, `update`, re-render from new state. |
 
