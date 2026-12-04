@@ -32,6 +32,9 @@ bug fixes bump the patch.
 
 ### Fixed
 
+- **Per-frame vertex and index buffers.** A window had one pair for two frames in
+  flight, so a frame could overwrite, or free while growing, buffers the GPU was
+  still reading (`VUID-vkDestroyBuffer-buffer-00922`).
 - **Vertical scrolls lay content out at the viewport width.** A `wrap_row` in a
   `scroll` or `virtual_list` now wraps at the visible width, and one over-wide
   child no longer stretches its siblings past the right edge. Declared widths
