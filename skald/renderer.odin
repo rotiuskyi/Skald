@@ -76,14 +76,10 @@ Window_Target :: struct {
 
 	cmd_buffers:      [FRAMES_IN_FLIGHT]vk.CommandBuffer,
 	image_available:  [FRAMES_IN_FLIGHT]vk.Semaphore,
-	// render_finished is one semaphore per swapchain image, not per
-	// frame-in-flight. Using a per-slot array previously triggered
-	// VUID-vkQueueSubmit-pSignalSemaphores-00067 on macOS/MoltenVK:
-	// the Vulkan spec requires the signalled semaphore be unsignalled
-	// at submit time, but presenting an image and acquiring a
-	// different one later can leave the same-slot semaphore still
-	// "in use by QueuePresent." Swapchain images are round-robined
-	// with no lag, so one semaphore per image is the correct lifetime.
+	// One semaphore per swapchain image, not per frame in flight: it
+	// must be unsignalled at submit, and a per-slot one can still be held
+	// by the present of another image
+	// (VUID-vkQueueSubmit-pSignalSemaphores-00067).
 	render_finished:  []vk.Semaphore,
 	in_flight:        [FRAMES_IN_FLIGHT]vk.Fence,
 	frame:            u64,
@@ -622,8 +618,8 @@ frame_end :: proc(r: ^Renderer) {
 
 	wait_stage: vk.PipelineStageFlags = {.COLOR_ATTACHMENT_OUTPUT}
 	cb_ptr := cb
-	// render_finished is indexed by swapchain-image, not frame slot.
-	// See the comment on the field in `Renderer` for why.
+	// render_finished is indexed by swapchain image, not frame slot:
+	// see the field in `Window_Target`.
 	submit := vk.SubmitInfo{
 		sType = .SUBMIT_INFO,
 		waitSemaphoreCount = 1, pWaitSemaphores = &r.image_available[slot], pWaitDstStageMask = &wait_stage,
